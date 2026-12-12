@@ -709,13 +709,57 @@ dd { margin: .2rem 0 0; color: var(--muted); }
   text-align: center;
   border-bottom: 1px solid var(--line);
 }
+
+.hui-real-figure{margin:0;overflow:hidden;border:1px solid var(--line,#d7e2db);border-radius:14px;background:var(--white,#fff)}
+.hui-real-figure img{display:block;width:100%;height:auto;object-fit:contain;background:#e9f3ec}
+.hui-real-figure figcaption{font-size:.84rem;line-height:1.5;color:var(--muted,#56675f);padding:.65rem .85rem;margin:0}
+.hui-founder-photo{float:right;width:clamp(140px,30%,235px);margin:.3rem 0 1rem 1.35rem}
+.name-narrative::after,.regenerative-now::after{content:"";display:table;clear:both}
+.hui-real-panel{clear:both;margin:1.6rem 0 0;padding:1.15rem;background:var(--green-soft,#e9f3ec);border:1px solid var(--line,#d7e2db);border-radius:16px}
+.hui-real-panel h4{margin:0 0 .45rem;color:var(--green-dark,#073f2a)}
+.hui-real-panel>p{font-size:.9rem;margin:.2rem 0 1rem}
+.hui-real-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;align-items:start}
+.hui-real-grid .hui-real-figure img{aspect-ratio:4/3;object-fit:cover;object-position:center}
+.hui-aerial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.hui-video{margin:1rem 0 0;border:1px solid var(--line,#d7e2db);border-radius:12px;padding:.8rem;background:white}
+.hui-video summary{font-weight:750;cursor:pointer;color:var(--green-dark,#073f2a)}
+.hui-video video{display:block;width:100%;max-width:960px;margin:.75rem auto 0;border-radius:8px;background:#132b22}
+.hui-video p{font-size:.82rem;margin:.5rem 0 0;color:var(--muted,#56675f)}
+.hui-address{font-style:normal}
+@media(max-width:640px){.hui-founder-photo{float:none;width:min(65%,230px);margin:1rem auto}.hui-real-grid,.hui-aerial-grid{grid-template-columns:1fr}.hui-real-grid .hui-real-figure img{aspect-ratio:auto;object-fit:contain}.hui-real-panel{padding:.8rem}}
+
+/* Review 2: compact transition, balanced name story and wider contact. */
+#about{padding-top:clamp(2.1rem,3.8vw,3rem);padding-bottom:1.25rem}
+#our-name{padding-top:1.35rem}
+#about .section-heading,#our-name .section-heading{margin-bottom:1.35rem}
+#about .about-copy p:last-child{margin-bottom:0}
+.name-story{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:1rem 1.65rem;align-items:stretch}
+.name-narrative{min-width:0}.name-story>.name-story-heading{grid-column:1/-1;margin:0;color:var(--green-dark);font-size:1.25rem;line-height:1.3}.name-narrative>p:first-of-type{margin-top:0}
+.name-narrative p:last-child{margin-bottom:0}
+.hui-founder-photo{float:left;width:clamp(135px,28%,205px);margin:.2rem 1.15rem .65rem 0}
+.name-story .name-meaning-card{display:flex;flex-direction:column;align-self:stretch;min-width:0;padding:1.25rem;margin-top:.12rem;margin-bottom:1rem}
+.name-story .name-words{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.name-story .name-words div{display:block;padding:.65rem 0;margin:0}
+.name-story .name-words dd{margin:.15rem 0 0}
+.name-story>.language-note{grid-column:1/-1;margin:0;width:100%;min-width:0}
+#contact .contact-grid{grid-template-columns:minmax(0,1fr);gap:1.65rem;width:100%}
+#contact h2{font-size:clamp(1.9rem,3.65vw,3rem);line-height:1.14}
+#contact .contact-card{width:100%}
+#contact .contact-card dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 1.5rem}
+#contact .contact-card dl>div{min-width:0;margin:0;overflow-wrap:anywhere}
+#contact .hui-contact-name{white-space:nowrap}
+@media(max-width:900px){.name-story{grid-template-columns:minmax(0,1fr)}.name-story .name-meaning-card{margin:0;align-self:start}.name-story .name-words div{display:grid;grid-template-columns:95px minmax(0,1fr);gap:.6rem}.name-story .name-words dd{margin:0}#contact .contact-card dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#about{padding-top:2rem;padding-bottom:.85rem}#our-name{padding-top:1rem}.hui-founder-photo{float:none;width:min(62%,205px);margin:.6rem auto 1rem}#contact .contact-card dl{grid-template-columns:1fr;gap:.85rem}#contact .hui-contact-name{display:block;font-size:clamp(1rem,5vw,1.85rem);white-space:normal}#contact h2{font-size:1.85rem}}
+
+/* One sticky-header offset for in-page navigation. */
+section[id]{scroll-margin-top:0}
 </style>
   
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
   <div class="nav-wrap">
     <a class="brand" href="#top" aria-label="Hui o Kahawai I ka Poʻo Poʻo home">
       <img class="brand-emblem" src="assets/official-circular-emblem.png" width="150" height="150" alt="" aria-hidden="true" decoding="async" />
@@ -756,10 +800,10 @@ dd { margin: .2rem 0 0; color: var(--muted); }
         <h2>Community-centered work grounded in kuleana</h2>
       </div>
       <div class="about-grid">
-        <div class="about-copy">
+        <div class="about-copy"><h3>Our mission</h3>
           <p><strong>Hui o Kahawai I ka Poʻo Poʻo</strong> is a Hawaiʻi 501(c)(3) nonprofit focused on community development, cultural and environmental stewardship, education, health and well-being, and building partnerships that strengthen communities.</p>
           <p>Our approach emphasizes <strong>pilina</strong>, <strong>kuleana</strong>, cultural respect, environmental responsibility, collaboration, practical problem-solving, and community service.</p>
-          <p>We bring together community members, educators, cultural practitioners, nonprofit resources, public-sector partners, and other collaborators around work intended to create durable community benefit.</p>
+          <p>We bring together community members, educators, cultural practitioners, nonprofit resources, public-sector partners, and other collaborators around work intended to create durable community benefit.</p><h3>Our history</h3><p>The Hui was incorporated in Hawaiʻi on August 8, 2024. The IRS issued its 501(c)(3) determination on October 16, 2024, effective August 8, 2024. The organization is recognized as a public charity and develops its initiatives through community relationships, education and responsible stewardship.</p>
         </div>
         <aside class="values-card" aria-label="Our approach">
           <h3>Our approach</h3>
@@ -781,12 +825,12 @@ dd { margin: .2rem 0 0; color: var(--muted); }
       </div>
 
       <div class="name-story">
-        <div class="name-narrative">
-          <h3>How the name came to us</h3>
+        <h3 class="name-story-heading">How the name came to us</h3>
+        <div class="name-narrative"><figure class="hui-real-figure hui-founder-photo"><img src="assets/founder-shaka.jpg" alt="Robert Quartero smiling and making a shaka gesture" loading="lazy" decoding="async"><figcaption>Robert Quartero, President and CEO.</figcaption></figure>
           <p>The Hui’s name was inspired by <strong>Kahawai o ka Poʻo Poʻo</strong>, a stream contiguous to a founding family’s Native Hawaiian homestead. The cultural and educational center the Hui is working to establish is associated with conservation-easement lands in the valley beyond the stream. That place-based relationship shaped the nonprofit’s identity from the beginning.</p>
           <p>The stream is more than the source of the name; it is also part of the Hui’s long-term stewardship vision. Community and family memory describe a stream that was once consistently wet or flowing, with visible aquatic life — including mosquito fish and crawfish — and pools deep enough for swimming and jumping. Today, the channel is generally dry except after heavier rains. The adjoining hillside has also experienced serious erosion, loss of residential land, and conditions that raise safety concerns. The Hui seeks to support responsible riparian restoration, watershed stewardship, and careful technical assessment of the stream corridor and surrounding slopes, subject to appropriate landowner, agency, environmental, engineering, and other professional requirements.</p>
           <p>The Hui uses <strong>“an assembly of streams at the deep headwaters”</strong> as an interpretive English rendering of its name. In Hawaiian-language dictionaries, <em>hui</em> can describe an association, organization, joining, or gathering; <em>kahawai</em> can mean a stream, creek, river, or water-shaped valley; and <em>i</em> can carry meanings such as at, in, to, or toward depending on context. <em>Poʻopoʻo</em> carries a sense of depth or being deep-set. Together, those meanings support the place-based image that guided the Hui’s naming.</p>
-          <p class="language-note"><strong>Language note:</strong> Hawaiian words can carry layered meanings. The English wording here describes the interpretation that guided the organization’s naming and is not presented as the only possible translation of the full Hawaiian phrase.</p>
+          
         </div>
 
         <aside class="name-meaning-card" aria-label="Interpretive meaning of the Hui name">
@@ -799,6 +843,7 @@ dd { margin: .2rem 0 0; color: var(--muted); }
             <div><dt>Poʻo Poʻo</dt><dd>used in the Hui’s naming story to evoke depth and a deep-set source</dd></div>
           </dl>
         </aside>
+        <p class="language-note"><strong>Language note:</strong> Hawaiian words can carry layered meanings. The English wording here describes the interpretation that guided the organization’s naming and is not presented as the only possible translation of the full Hawaiian phrase.</p>
       </div>
 
       <div class="name-fit">
@@ -832,7 +877,7 @@ dd { margin: .2rem 0 0; color: var(--muted); }
       </div>
 
       <p class="section-intro" style="font-size:.84rem;color:var(--muted);margin-top:0"><strong>About our program images:</strong> The images presented below are conceptual illustrations intended to help visualize the Hui’s programs and initiatives. They do not depict actual photographs of program activities, participants, facilities, or completed projects.</p>
-      <div class="program-grid program-grid-v5">
+      <p class="section-intro" style="font-size:.9rem;color:var(--muted);margin-top:0">Real photographs and aerial footage are identified separately from conceptual program illustrations. Personal and family photographs reflect actual experiences and values; they do not imply that planned programs are already operating.</p><div class="program-grid program-grid-v5">
         <article class="program-card program-card-featured center-feature">
           <img class="program-visual visual-center" src="assets/cultural-center.jpg" alt="Conceptual illustration of an imu preparation area with a hale, poi boards, and lava stones" loading="lazy" decoding="async" />
           <p class="program-image-caption">Conceptual illustration — not an actual program photograph.</p>
@@ -841,11 +886,11 @@ dd { margin: .2rem 0 0; color: var(--muted); }
             <h3>Native Hawaiian Community Center</h3>
             <p>The Hui is pursuing a long-term land partnership for conservation-easement lands to develop a Native Hawaiian cultural and educational community center. Planning is oriented toward conservation-compatible, low-impact community use and remains subject to the required land, agency, environmental, and organizational approvals.</p>
             <p>The center is intended to support nearby elementary, intermediate, and high school students and three surrounding Department of Hawaiian Home Lands homestead communities through cultural learning, environmental stewardship, regenerative practices, food systems, and intergenerational education.</p>
-            <div class="stewardship-callout">
+            <div class="hui-real-panel"><h4>Living cultural practices</h4><p>Family photographs of traditional food preparation and time spent in a loʻi kalo. These personal experiences reflect the cultural and place-based values that inform the Hui’s vision; they are not presented as completed Hui programs.</p><div class="hui-real-grid"><figure class="hui-real-figure "><img src="assets/traditional-kalo.jpg" alt="Pohaku kuʻi ʻai and pounded kalo on a wooden board" loading="lazy" decoding="async"><figcaption>Traditional kalo preparation.</figcaption></figure><figure class="hui-real-figure "><img src="assets/loi-stewardship.jpg" alt="Person working among kalo leaves in a loʻi" loading="lazy" decoding="async"><figcaption>Hands-on experience in a loʻi kalo.</figcaption></figure><figure class="hui-real-figure "><img src="assets/loi-family.jpg" alt="Person standing among kalo in a loʻi" loading="lazy" decoding="async"><figcaption>A family connection to ʻāina and kalo.</figcaption></figure></div></div><div class="stewardship-callout">
               <h4>Stream &amp; riparian stewardship</h4>
               <p><strong>Kahawai o ka Poʻo Poʻo</strong> and its riparian corridor are also part of the Hui’s long-term place-based stewardship vision. The stream is now generally dry except during heavier rains, while the bordering hillside has experienced serious erosion, loss of residential land, and conditions that raise safety concerns.</p>
               <p>The Hui seeks to support responsible riparian restoration and watershed stewardship, including appropriate technical assessment of erosion, slope stability, hydrology, vegetation, and other ecological conditions. Any physical restoration or stabilization work would proceed only with the necessary landowner, agency, environmental, engineering, and other professional review and approvals.</p>
-            </div>
+            </div><div class="hui-real-panel"><h4>The actual project landscape</h4><p>Aerial imagery of the area associated with the proposed Native Hawaiian Community Center and watershed stewardship initiative. These views document existing landscape conditions; they do not identify legal parcel boundaries or imply development approval.</p><div class="hui-aerial-grid"><figure class="hui-real-figure "><img src="assets/project-aerial-1.jpg" alt="Aerial view of wooded slopes and surrounding community" loading="lazy" decoding="async"><figcaption>Aerial view of the project area and surrounding landscape.</figcaption></figure><figure class="hui-real-figure "><img src="assets/project-aerial-2.jpg" alt="Additional overhead view of the project-area landscape" loading="lazy" decoding="async"><figcaption>Additional aerial perspective of existing site conditions.</figcaption></figure></div><details class="hui-video"><summary>Watch aerial footage (20 seconds)</summary><video controls playsinline preload="none" poster="assets/project-aerial-1.jpg" aria-label="Aerial footage of the proposed project area"><source src="assets/project-aerial.mp4" type="video/mp4">Your browser does not support embedded video.</video><p>Excerpt from supplied drone footage. No audio; original files remain unchanged.</p></details></div>
           </div>
         </article>
 
@@ -985,7 +1030,7 @@ dd { margin: .2rem 0 0; color: var(--muted); }
       <div class="contact-grid">
         <div>
           <p class="eyebrow dark">Contact</p>
-          <h2>Connect with Hui o Kahawai I ka Poʻo Poʻo</h2>
+          <h2>Connect with <span class="hui-contact-name">Hui o Kahawai I ka Poʻo Poʻo</span></h2><p>Email: <a href="mailto:kewaloculturalcenter@gmail.com">kewaloculturalcenter@gmail.com</a></p>
           <p>View our nonprofit profile and contact information on Candid by clicking <a href="https://app.candid.org/profile/15953998/hui-o-kahawai-i-ka-poo-poo/?pkId=05aa7fbd-818e-45ad-b563-e2f9b7048da1&amp;isActive=true" target="_blank" rel="noopener noreferrer" aria-label="Open the Hui nonprofit profile and contact information on Candid in a new tab">HERE</a>.</p>
           <div class="social-links" aria-label="Social media links">
             <a href="https://www.facebook.com/Huiokahawai/" target="_blank" rel="noopener noreferrer" aria-label="Facebook — opens in a new tab">Facebook</a>
@@ -998,7 +1043,7 @@ dd { margin: .2rem 0 0; color: var(--muted); }
           <dl>
             <div><dt>Legal name</dt><dd>Hui o Kahawai I ka Poʻo Poʻo</dd></div>
             <div><dt>Status</dt><dd>Hawaiʻi 501(c)(3) nonprofit organization</dd></div>
-            <div><dt>Location</dt><dd>Honolulu, Hawaiʻi</dd></div>
+            <div><dt>Federal registered name</dt><dd>HUI O KAHAWAI I KA POO POO</dd></div><div><dt>Federal EIN / Charity ID</dt><dd>88-2637363</dd></div><div><dt>Registered organizational mailing address</dt><dd><address class="hui-address">1331 River Street, #701<br>Honolulu, Hawaiʻi 96817</address></dd></div><div><dt>Official website</dt><dd><a href="https://huiokahawai.org/">huiokahawai.org</a></dd></div>
       <div><dt>Founded</dt><dd>August 8, 2024</dd></div>
       <div><dt>Leadership</dt><dd>Robert Quartero, President and CEO</dd></div>
             <div><dt>Public handle</dt><dd>@huiokahawai</dd></div>
@@ -1013,7 +1058,7 @@ dd { margin: .2rem 0 0; color: var(--muted); }
       <img src="assets/official-circular-emblem.png" alt="" aria-hidden="true" width="58" height="58" loading="lazy" decoding="async" />
       <div>
         <strong>Hui o Kahawai I ka Poʻo Poʻo</strong>
-        <span>Hawaiʻi 501(c)(3) nonprofit organization</span>
+        <span>Hawaiʻi 501(c)(3) nonprofit organization · EIN 88-2637363</span>
       </div>
     </div>
     <a class="candid-seal" href="https://app.candid.org/profile/15953998/hui-o-kahawai-i-ka-poo-poo/?pkId=05aa7fbd-818e-45ad-b563-e2f9b7048da1&amp;isActive=true" target="_blank" rel="noopener noreferrer" aria-label="View Hui o Kahawai’s Candid nonprofit profile (opens in a new tab)">
